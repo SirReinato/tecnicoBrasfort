@@ -169,14 +169,17 @@ Tecnico Brasfort/
 ├── .github/copilot-instructions.md      # Arquivo ponteiro apontando para AGENTS.md
 ├── README.md                            # Documentação humana e guia de build/uso para técnicos
 ├── .editorconfig                        # Regras de estilo e formatação C#
-├── .gitignore                           # Ignora bin/, obj/, dist/, graphify-out/, config.json, *.log
+├── .gitignore                           # Ignora bin/, obj/, novos arquivos em dist/, graphify-out/, config.json e *.log
 ├── TecnicoBrasfort.sln                  # Solution .NET
 ├── config.example.json                  # Template público de configuração
 ├── scripts/
 │   ├── build.ps1                        # Build WinForms (/target:winexe + /win32icon), testes headless e SHA-256
 │   ├── New-AccessPasswordHash.ps1       # Gerador local de salt + hash PBKDF2-SHA256 via AccessGate
 │   └── New-AppIcon.ps1                  # Gerador do icone padrao multi-resolucao (16/32/48/256) em Assets/app.ico
-├── dist/                                # Saída compilada local (gitignored)
+├── dist/                                # Saída do build e artefatos versionados de distribuição
+│   ├── TecnicoBrasfort.exe              # Executável WinForms
+│   ├── TecnicoBrasfort.Tests.exe        # Executável da suíte de testes headless
+│   └── SHA256SUMS.txt                   # SHA-256 do aplicativo
 ├── src/
 │   └── TecnicoBrasfort/
 │       ├── TecnicoBrasfort.csproj       # Projeto net48 WinExe (LangVersion 5) com app.manifest e ApplicationIcon
@@ -335,3 +338,4 @@ O projeto adota **testes unitários isolados e 100% headless com fakes em memór
 | `2026-11-24` | Agente IA | Evolução `v2.2` (`SIR-156`): `Core/UnattendedSessionState.cs` headless, `SessionApplicationContext` em `Program.cs`, desinscrição de eventos/guarda cross-thread em `MainForm.cs` e cobertura em `V2CoreTests.cs`. |
 | 2026-11-24 | Agente IA | Evolução `v2.2` (`SIR-157`): Modo Técnico Ausente na `ExecutionProgressForm` (`_btnUnattended` -> `_lblUnattendedActive`, encerramento total ao fechar após conclusão) e `BackgroundStatusBannerForm.ForceClose()`. |
 | 2026-11-25 | Agente IA | Evolução `v2.3` (`SIR-160`): verificação e reparo de Windows Update/Store (`drv_wu_repair`), restauração de `ProfileList` (`S-1-5-18/19/20`), backup/limpeza de caches `DoSvc`/`SoftwareDistribution` e recuperação condicional do `WSearch` (`Windows.db`). |
+| 2026-12-08 | Agente IA | Versionamento dos três artefatos gerados pelo build em `dist/`, com `config.json` mantido no ambiente local. |

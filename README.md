@@ -30,6 +30,8 @@ powershell -ExecutionPolicy Bypass -File scripts/build.ps1 -RunTests
 powershell -ExecutionPolicy Bypass -File scripts/build.ps1 -CertThumbprint "<THUMBPRINT>"
 ```
 
+O repositório inclui em `dist/` o aplicativo `TecnicoBrasfort.exe`, a suíte headless `TecnicoBrasfort.Tests.exe` e o SHA-256 do aplicativo em `SHA256SUMS.txt`. Para usar o aplicativo, prepare o `config.json` local conforme a seção abaixo.
+
 ## Configuração (`config.json`) e Senha de Acesso
 
 Por segurança (política **fail-closed**), o executável exige um `config.json` válido ao lado de `TecnicoBrasfort.exe` com o hash PBKDF2-SHA256 da senha de acesso.
