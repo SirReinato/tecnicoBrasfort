@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tecnico Brasfort — Apresentação do Projeto</title>
+  <style>
+    :root {
+      --bg-dark: #222831;
+      --bg-panel: #303841;
+      --bg-card: #3a4750;
+      --teal: #76abae;
+      --teal-soft: rgba(118, 171, 174, 0.16);
+      --orange: #ff5722;
+      --orange-soft: rgba(255, 87, 34, 0.16);
+      --text-main: #eeeeee;
+      --text-muted: #b8c2cc;
+      --border: rgba(238, 238, 238, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .deck {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 48px 72px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(28px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 18px;
+    }
+
+    .badge-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(118, 171, 174, 0.35);
+    }
+
+    .badge-orange {
+      background: var(--orange-soft);
+      color: #ff8a65;
+      border: 1px solid rgba(255, 87, 34, 0.35);
+    }
+
+    h1 {
+      font-size: 52px;
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 36px;
+      line-height: 1.18;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 820px;
+      margin-bottom: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .card.accent-orange {
+      border-top: 4px solid var(--orange);
+    }
+
+    .card.accent-teal {
+      border-top: 4px solid var(--teal);
+    }
+
+    .screenshot-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .screenshot-card img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #1b2028;
+    }
+
+    .screenshot-card .caption-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .screenshot-card .caption-desc {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .card p,
+    .card li {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    ul.clean li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .card.accent-orange ul.clean li::before {
+      color: #ff8a65;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .kpi .num {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .kpi .label {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+
+    .flow-step {
+      background: var(--bg-card);
+      border: 1px solid rgba(118, 171, 174, 0.35);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .flow-step small {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .flow-arrow {
+      color: var(--teal);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      background: rgba(0, 0, 0, 0.32);
+      color: #9be7ea;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: var(--bg-panel);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    th {
+      background: var(--bg-card);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    td strong {
+      color: var(--text-main);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 16px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+      background: rgba(34, 40, 49, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    button {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--teal);
+      color: #161b22;
+      border-color: var(--teal);
+    }
+
+    button:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .counter {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      padding: 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--orange));
+      transition: width 0.25s ease;
+      z-index: 30;
+    }
+
+    @media screen and (max-width: 960px) {
+      .slide {
+        padding: 28px 24px 78px;
+      }
+      h1 { font-size: 36px; }
+      h2 { font-size: 28px; }
+      .grid-2, .grid-3, .kpi-row {
+        grid-template-columns: 1fr;
+      }
+      .hint { display: none; }
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        height: auto;
+        overflow: visible;
+        background: var(--bg-dark);
+        color: var(--text-main);
+      }
+      .controls, .progress-bar {
+        display: none !important;
+      }
+      .slide {
+        position: static;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto;
+        page-break-after: always;
+        break-after: page;
+        width: 100%;
+        height: 210mm;
+        padding: 32px 48px;
+        overflow: hidden;
+        background: var(--bg-dark);
+        color: var(--text-main);
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .kpi-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .flow {
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .flow-step {
+        padding: 10px 11px;
+        font-size: 12.5px;
+      }
+      .flow-step small {
+        font-size: 11px;
+      }
+      .flow-arrow {
+        font-size: 16px;
+      }
+      .card {
+        padding: 18px 20px;
+      }
+      .card p, .card li {
+        font-size: 14.5px;
+        line-height: 1.48;
+      }
+      .screenshot-card {
+        padding: 14px 16px;
+      }
+      .screenshot-card img {
+        max-height: 310px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <!-- Slide 1: Capa -->
+    <section class="slide active">
+      <span class="badge badge-teal">Projeto de Engenharia &amp; Suporte de TI</span>
+      <h1>Tecnico Brasfort <span style="color: var(--teal);">v2</span></h1>
+      <p class="subtitle">
+        Painel desktop portátil para padronização, automação segura e auditoria de rotinas de manutenção,
+        diagnóstico e suporte em estações Windows.
+      </p>
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="num">.exe Único</div>
+          <div class="label">Portátil (&lt; 1 MB), via pendrive ou rede UNC</div>
+        </div>
+        <div class="kpi">
+          <div class="num">21 + 5</div>
+          <div class="label">21 ações em lote, 5 Combos e 5 Ferramentas Rápidas</div>
+        </div>
+        <div class="kpi">
+          <div class="num">Zero NuGet</div>
+          <div class="label">100% nativo em C# 5.0 / .NET Framework 4.8</div>
+        </div>
+        <div class="kpi">
+          <div class="num">Fail-Closed</div>
+          <div class="label">PBKDF2-SHA256, elevação assistida e logs completos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: O Problema -->
+    <section class="slide">
+      <span class="badge badge-orange">1. O Problema</span>
+      <h2>O desafio no suporte técnico diário</h2>
+      <p class="subtitle">
+        Antes do painel unificado, o atendimento presencial e remoto dependia de comandos manuais dispersos e scripts isolados.
+      </p>
+      <div class="grid-2">
+        <div class="card accent-orange">
+          <h3>Rotinas manuais e sem padrão</h3>
+          <ul class="clean">
+            <li>Técnicos precisavam memorizar dezenas de comandos (<code>DISM</code>, <code>SFC</code>, <code>chkdsk</code>, <code>netsh</code>, <code>nltest</code>, <code>pnputil</code>).</li>
+            <li>Risco de executar etapas fora de ordem (ex.: rodar <code>SFC</code> antes do <code>DISM /RestoreHealth</code>).</li>
+            <li>Resultados diferentes dependendo de quem realizava o atendimento.</li>
+          </ul>
+        </div>
+        <div class="card accent-orange">
+          <h3>Barreiras de ambiente no Windows</h3>
+          <ul class="clean">
+            <li>Estações com UAC desativado (<code>EnableLUA = 0</code>) exigindo relançamento administrativo manual.</li>
+            <li>Execução via rede bloqueada por letras mapeadas (<code>Z:\</code>) em processos elevados.</li>
+            <li>Necessidade de identificar o usuário interativo real (<code>SessionId</code> / SID) mesmo rodando como Admin.</li>
+          </ul>
+        </div>
+        <div class="card accent-orange">
+          <h3>Baixa visibilidade e interrupções</h3>
+          <ul class="clean">
+            <li>Usuário final sem aviso claro de que uma manutenção estava em curso, gerando desligamentos acidentais.</li>
+            <li>Janelas de terminal abertas sem controle de progresso ou tempo estimado.</li>
+          </ul>
+        </div>
+        <div class="card accent-orange">
+          <h3>Falta de rastreabilidade e segurança</h3>
+          <ul class="clean">
+            <li>Scripts soltos sem controle de acesso ou com risco de exposição de parâmetros internos.</li>
+            <li>Ausência de log centralizado e de texto padronizado para fechamento de chamado.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Impactos do Problema -->
+    <section class="slide">
+      <span class="badge badge-orange">1. O Problema &rarr; Impacto</span>
+      <h2>Por que precisávamos mudar?</h2>
+      <p class="subtitle">
+        Os gargalos operacionais impactavam diretamente o SLA do suporte e a experiência do usuário corporativo.
+      </p>
+      <div class="grid-3">
+        <div class="card accent-orange">
+          <h3>Tempo de Atendimento</h3>
+          <p>
+            Diagnósticos e correções recorrentes (rede, spooler, Windows Update, disco e perfil) levavam mais tempo do que o necessário por falta de automação em fila.
+          </p>
+        </div>
+        <div class="card accent-orange">
+          <h3>Retrabalho Técnico</h3>
+          <p>
+            Sem registro estruturado do que foi executado e sem detecção automática de reinício pendente, chamados retornavam com sintomas parciais.
+          </p>
+        </div>
+        <div class="card accent-orange">
+          <h3>Governança e Auditoria</h3>
+          <p>
+            Faltava evidência padronizada por estação (<code>Hostname</code>, técnico, usuário interativo, exit code e resumo pronto para o sistema de chamados).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: A Solução (Visão Geral) -->
+    <section class="slide">
+      <span class="badge badge-teal">2. A Solução</span>
+      <h2>Tecnico Brasfort v2: Painel Único Portátil</h2>
+      <p class="subtitle">
+        Um executável WinForms leve, seguro e autossuficiente que concentra todo o ciclo de manutenção e diagnóstico em uma interface clara.
+      </p>
+      <div class="grid-2">
+        <div class="card accent-teal">
+          <h3>Interface em 3 Zonas</h3>
+          <ul class="clean">
+            <li><strong>Cabeçalho de Contexto:</strong> exibe máquina, SO, usuário interativo, origem (UNC/USB) e status administrativo.</li>
+            <li><strong>5 Combos + 21 Ações em Lote:</strong> seleção livre por checkboxes ou aplicação de combos pré-montados (como <em>Limpeza Lógica / Travamentos</em> na ordem exata <code>Temp &rarr; DISM &rarr; SFC &rarr; WinSxS</code>).</li>
+            <li><strong>5 Ferramentas Rápidas:</strong> atalhos diretos como <code>ncpa.cpl</code>, <code>resmon.exe</code> e Backup de Drivers (&ge; 5 GB livres).</li>
+          </ul>
+        </div>
+        <div class="card accent-teal">
+          <h3>Motor de Fila Tolerante a Falhas</h3>
+          <ul class="clean">
+            <li><strong>Confirmação Pré-Voo Única:</strong> valida ações destrutivas/remotas antes de iniciar, evitando pausas no meio da execução.</li>
+            <li><strong>Avanço Automático:</strong> se uma etapa falhar, o <code>BatchExecutionEngine</code> registra o erro e segue para a próxima.</li>
+            <li><strong>Aviso de Reinicialização:</strong> inspeciona chaves de reboot pendente no Registro 64-bit e alerta ao final.</li>
+            <li><strong>Fechamento de Chamado:</strong> gera automaticamente o arquivo <code>Fechamento_*.txt</code> pronto para copiar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Interface Real (Screenshots) -->
+    <section class="slide">
+      <span class="badge badge-teal">2. A Solução &rarr; Interface Real</span>
+      <h2>O sistema na prática</h2>
+      <p class="subtitle">
+        Visão do painel principal de seleção e da janela de execução em tempo real com fechamento de chamado integrado.
+      </p>
+      <div class="grid-2">
+        <div class="screenshot-card">
+          <img src="assets/tela-principal.jpg" alt="Tela principal do Tecnico Brasfort v2" />
+          <div class="caption-title">Painel de Suporte TI (MainForm)</div>
+          <div class="caption-desc">
+            Cabeçalho de contexto, 5 combos rápidos, ações agrupadas por categoria e coluna lateral de Ferramentas Rápidas.
+          </div>
+        </div>
+        <div class="screenshot-card">
+          <img src="assets/tela-execucao.png" alt="Tela de execução em andamento do Tecnico Brasfort v2" />
+          <div class="caption-title">Execução em Andamento (ExecutionProgressForm)</div>
+          <div class="caption-desc">
+            Barra de progresso, cronômetro, botão <strong>Técnico Ausente</strong>, saída ao vivo, texto de fechamento e modo segundo plano.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Recursos-Chave em Campo -->
+    <section class="slide">
+      <span class="badge badge-teal">2. A Solução &rarr; Recursos-Chave</span>
+      <h2>Projetado para a realidade de campo</h2>
+      <p class="subtitle">
+        Cada detalhe da v2 foi desenhado para funcionar em estações reais, com ou sem UAC, pela rede ou em atendimento remoto.
+      </p>
+      <div class="grid-2">
+        <div class="card accent-teal">
+          <h3>Segurança Fail-Closed &amp; Elevação Assistida</h3>
+          <ul class="clean">
+            <li>Exige <code>config.json</code> válido ao lado do <code>.exe</code>; sem ele ou com hash inválido, o painel bloqueia a abertura.</li>
+            <li>Suporte a <code>SkipAccessGateWhenElevated</code> para evitar dupla senha quando já elevado como Admin.</li>
+            <li>Com <code>EnableLUA = 0</code>, abre diálogo de credencial de TI inline e relança via <code>seclogon</code> resolvendo caminhos mapeados para UNC.</li>
+          </ul>
+        </div>
+        <div class="card accent-teal">
+          <h3>Transparência &amp; Modo Segundo Plano</h3>
+          <ul class="clean">
+            <li><strong>Botão <code>[?]</code> em todas as ações:</strong> explica o objetivo, impacto e permite copiar o comando CMD/PowerShell equivalente.</li>
+            <li><strong>Banner Protegido:</strong> minimiza para um aviso <code>TopMost</code> sem roubar foco (<em>"Suporte TI Brasfort em andamento — Não desligue o computador"</em>) + ícone na bandeja.</li>
+            <li><strong>Modo Técnico Ausente:</strong> fecha o painel principal e mantém apenas o progresso/resumo até o encerramento final.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Arquitetura e Módulos -->
+    <section class="slide">
+      <span class="badge badge-teal">2. A Solução &rarr; Arquitetura</span>
+      <h2>Fluxo desacoplado e módulos especializados</h2>
+      <div class="flow">
+        <div class="flow-step">Program.cs<small>[STAThread] + Startup</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step">ElevationService<small>UAC / EnableLUA=0</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step">ConfigLoader &amp; AccessGate<small>PBKDF2 Fail-Closed</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step">MainForm<small>Combos + Checkboxes</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step">BatchExecutionEngine<small>Fila + Reboot Check</small></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step">AuditLogger &amp; Resumo<small>Logs + Fechamento</small></div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Manutenção &amp; Disco</h3>
+          <p>Limpeza Temp, DISM, SFC, WinSxS, <code>chkdsk</code> / <code>chkntfs /c C:</code> e leitura SMART.</p>
+        </div>
+        <div class="card">
+          <h3>Rede, AD &amp; Impressão</h3>
+          <p>Reset de rede, testes DNS/IP (3000 ms), <code>gpupdate</code>, <code>gpresult</code>, <code>nltest</code>, <code>w32tm</code>, Exchange TLS 1.2 e spooler/impressoras.</p>
+        </div>
+        <div class="card">
+          <h3>Drivers, WU &amp; Diagnóstico</h3>
+          <p>Backup de drivers, WMI/Top 15 processos e reparo completo de Windows Update, Store, <code>ProfileList</code> e <code>WSearch</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Linguagens, Runtime e Stack -->
+    <section class="slide">
+      <span class="badge badge-teal">3. Linguagens e Stack</span>
+      <h2>Escolhas técnicas: leveza e compatibilidade máxima</h2>
+      <p class="subtitle">
+        A stack foi escolhida para rodar em qualquer Windows 10/11 ou Server 2016+ sem instalar SDKs, runtimes ou dependências externas.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Camada</th>
+            <th>Tecnologia</th>
+            <th>Por que foi escolhida</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Linguagem</strong></td>
+            <td><code>C# 5.0</code> (<code>&lt;LangVersion&gt;5&lt;/LangVersion&gt;</code>)</td>
+            <td>Compila nativamente com o <code>csc.exe</code> v4.0.30319 presente em todo Windows moderno, sem depender de compiladores externos.</td>
+          </tr>
+          <tr>
+            <td><strong>Runtime</strong></td>
+            <td><code>.NET Framework 4.8</code> (<code>net48</code>)</td>
+            <td>Já instalado por padrão no Windows 10/11 e Server 2016+; gera um único <code>.exe</code> <code>/target:winexe</code> com menos de 1 MB.</td>
+          </tr>
+          <tr>
+            <td><strong>Interface (UI)</strong></td>
+            <td><strong>Windows Forms</strong> em C# puro</td>
+            <td>Construída via código (sem <code>.resx</code>), com <code>[STAThread]</code>, suporte a DPI (<code>dpiAware</code>) e marshal assíncrono via <code>BeginInvoke</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Dependências</strong></td>
+            <td><strong>Zero NuGet</strong> em runtime (BCL-only)</td>
+            <td>Usa apenas assemblies nativos do .NET (<code>System.Management</code>, <code>System.ServiceProcess</code>, <code>System.Net.Http</code>, <code>System.Drawing</code>, etc.).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Slide 8: APIs, Segurança, Build e Testes ("e afins") -->
+    <section class="slide">
+      <span class="badge badge-teal">3. Linguagens e Afins</span>
+      <h2>APIs de Sistema, Segurança, Build e Testes</h2>
+      <div class="grid-2">
+        <div class="card accent-teal">
+          <h3>APIs Windows &amp; Baixo Nível</h3>
+          <ul class="clean">
+            <li><strong>Win32 P/Invoke:</strong> <code>LogonUserW</code> (autenticação administrativa) e <code>WNetGetConnectionW</code> (resolução de unidade mapeada para UNC).</li>
+            <li><strong>WMI / CIM &amp; Registro 64-bit:</strong> detecção de usuário ativo (<code>explorer.exe</code> + <code>SessionId</code>), discos, impressoras (<code>HKU\&lt;SID&gt;</code>) e <code>RegistryView.Registry64</code>.</li>
+            <li><strong>Processos &amp; COM:</strong> Windows Update COM e cancelamento seguro de árvores de processo com <code>taskkill /F /T /PID</code>.</li>
+          </ul>
+        </div>
+        <div class="card accent-teal">
+          <h3>Criptografia, Build &amp; Qualidade</h3>
+          <ul class="clean">
+            <li><strong>Criptografia:</strong> <code>PBKDF2-SHA256</code> (<code>Rfc2898DeriveBytes</code>, &ge; 100.000 iterações) + comparação XOR em tempo constante (<code>FixedTimeEquals</code>).</li>
+            <li><strong>Automação PowerShell:</strong> <code>build.ps1</code> (compilação + <code>SHA256SUMS.txt</code> + <code>signtool.exe</code>), <code>New-AccessPasswordHash.ps1</code> e <code>New-AppIcon.ps1</code>.</li>
+            <li><strong>Testes Headless:</strong> <code>TecnicoBrasfort.Tests.exe</code> em BCL pura com fakes em memória (<code>IProcessRunner</code> e <code>IHostEnvironment</code>), sem tocar no host.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Conclusão -->
+    <section class="slide">
+      <span class="badge badge-teal">Conclusão</span>
+      <h2>Resultado: Padronização com Zero Fricção</h2>
+      <p class="subtitle">
+        O Tecnico Brasfort transforma rotinas complexas de suporte em um fluxo guiado, auditável e portátil.
+      </p>
+      <div class="grid-3">
+        <div class="card accent-teal">
+          <h3>Para o Técnico</h3>
+          <p>Menos tempo digitando comandos, combos prontos na ordem correta, ajuda <code>[?]</code> integrada e texto de fechamento gerado automaticamente.</p>
+        </div>
+        <div class="card accent-teal">
+          <h3>Para o Usuário Final</h3>
+          <p>Atendimento menos invasivo, banner informativo claro em segundo plano e alerta objetivo quando é necessário reiniciar.</p>
+        </div>
+        <div class="card accent-teal">
+          <h3>Para a TI / Governança</h3>
+          <p>Código auditável em C# 5.0 sem dependências externas, autenticação fail-closed, logs locais estruturados e testes headless automatizados.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <div class="controls-group">
+      <button id="prevBtn" type="button">&larr; Anterior</button>
+      <span class="counter" id="counter">1 / 9</span>
+      <button id="nextBtn" type="button">Próximo &rarr;</button>
+    </div>
+    <div class="controls-group">
+      <span class="hint">Setas / Espaço para navegar &bull; F para tela cheia &bull; Ctrl+P para PDF</span>
+      <button id="fsBtn" type="button">Tela cheia</button>
+    </div>
+  </div>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var fsBtn = document.getElementById('fsBtn');
+      var counter = document.getElementById('counter');
+      var progressBar = document.getElementById('progressBar');
+      var index = 0;
+
+      function render() {
+        slides.forEach(function (slide, i) {
+          slide.classList.toggle('active', i === index);
+        });
+        counter.textContent = (index + 1) + ' / ' + slides.length;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === slides.length - 1;
+        progressBar.style.width = (((index + 1) / slides.length) * 100) + '%';
+      }
+
+      function go(delta) {
+        var next = Math.max(0, Math.min(slides.length - 1, index + delta));
+        if (next !== index) {
+          index = next;
+          render();
+        }
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen && document.exitFullscreen();
+        }
+      }
+
+      prevBtn.addEventListener('click', function () { go(-1); });
+      nextBtn.addEventListener('click', function () { go(1); });
+      fsBtn.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          go(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          go(-1);
+        } else if (e.key === 'Home') {
+          index = 0;
+          render();
+        } else if (e.key === 'End') {
+          index = slides.length - 1;
+          render();
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFullscreen();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
