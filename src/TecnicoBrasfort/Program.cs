@@ -186,12 +186,23 @@ namespace TecnicoBrasfort
                 }
 
                 Form previous = MainForm;
+                nextMainForm.ShowInTaskbar = true;
                 MainForm = nextMainForm;
 
                 if (previous != null && !object.ReferenceEquals(previous, nextMainForm) && !previous.IsDisposed)
                 {
-                    previous.Close();
-                    previous.Dispose();
+                    try
+                    {
+                        if (previous.Visible)
+                        {
+                            previous.Hide();
+                        }
+                        previous.Close();
+                        previous.Dispose();
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                    }
                 }
             }
         }
