@@ -9,7 +9,7 @@ namespace TecnicoBrasfort.Core
     public class ProcessRunner : IProcessRunner
     {
         public const int DefaultTimeoutMs = 60000;
-        public const int LongOperationTimeoutMs = 2700000;
+        public const int LongOperationTimeoutMs = 7200000;
 
         public ProcessResult Run(
             string fileName,
@@ -46,7 +46,10 @@ namespace TecnicoBrasfort.Core
                 return earlyCancelled;
             }
 
-            int effectiveTimeout = timeoutMs > 0 ? timeoutMs : DefaultTimeoutMs;
+            bool hasTimeout = timeoutMs != Timeout.Infinite;
+            int effectiveTimeout = hasTimeout
+                ? (timeoutMs > 0 ? timeoutMs : DefaultTimeoutMs)
+                : Timeout.Infinite;
             string arguments = ArgumentEscaper.JoinArguments(args);
             Encoding encoding = useUnicodeOutput
                 ? Encoding.Unicode
@@ -128,7 +131,7 @@ namespace TecnicoBrasfort.Core
                         break;
                     }
 
-                    if (sw.ElapsedMilliseconds >= effectiveTimeout)
+                    if (hasTimeout && sw.ElapsedMilliseconds >= effectiveTimeout)
                     {
                         break;
                     }
@@ -164,7 +167,7 @@ namespace TecnicoBrasfort.Core
 
                 ProcessResult result = new ProcessResult();
                 result.Cancelled = cancelled;
-                result.TimedOut = !exited && !cancelled;
+                result.TimedOut = !exited && !cancelled && hasTimeout;
                 result.ExitCode = exited ? process.ExitCode : -1;
                 result.Duration = sw.Elapsed;
                 result.StandardOutput = stdoutBuilder.ToString();

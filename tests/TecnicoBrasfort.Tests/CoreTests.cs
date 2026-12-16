@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using TecnicoBrasfort.Core;
 
 namespace TecnicoBrasfort.Tests
@@ -15,6 +16,7 @@ namespace TecnicoBrasfort.Tests
             run("AuditLogger_SanitizesTechAdminAndHandlesSecondaryFailure", AuditLogger_SanitizesTechAdminAndHandlesSecondaryFailure);
             run("AuditLogger_SaveTicketSummary_WritesPrimaryAndNotifiesSecondaryError", AuditLogger_SaveTicketSummary_WritesPrimaryAndNotifiesSecondaryError);
             run("HostEnvironment_FormatsPrinterConnectionName", HostEnvironment_FormatsPrinterConnectionName);
+            run("ProcessRunner_LongOperationTimeoutAndInfiniteSupport", ProcessRunner_LongOperationTimeoutAndInfiniteSupport);
         }
 
         private static void ArgumentEscaper_EscapesSpacesAndQuotes()
@@ -103,6 +105,26 @@ namespace TecnicoBrasfort.Tests
             Assert.True(host.Files.ContainsKey(savedPath), "Arquivo primario deve ser gravado.");
             Assert.Equal("RESUMO TESTE", host.Files[savedPath]);
             Assert.Equal(1, observer.Errors.Count);
+        }
+
+        private static void ProcessRunner_LongOperationTimeoutAndInfiniteSupport()
+        {
+            Assert.True(ProcessRunner.LongOperationTimeoutMs >= 7200000, "LongOperationTimeoutMs deve suportar operacoes longas (DISM/SFC >= 2h).");
+
+            ProcessRunner runner = new ProcessRunner();
+            ProcessResult res = runner.Run(
+                "cmd.exe",
+                new string[] { "/c", "echo", "ok" },
+                Timeout.Infinite,
+                null,
+                null,
+                false,
+                CancellationToken.None);
+
+            Assert.Equal(0, res.ExitCode);
+            Assert.True(!res.TimedOut, "Timeout.Infinite nao deve marcar TimedOut.");
+            Assert.True(!res.Cancelled, "Execucao normal nao deve marcar Cancelled.");
+            Assert.True(res.StandardOutput.Contains("ok"), "Saida esperada de cmd.exe.");
         }
     }
 }

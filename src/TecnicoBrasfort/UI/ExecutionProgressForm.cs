@@ -401,6 +401,10 @@ namespace TecnicoBrasfort.UI
 
             SetProgressPercentage(100);
             _lblStep.Text = "Execucao finalizada.";
+            if (_sessionState.IsUnattendedMode)
+            {
+                Text = "Tecnico Brasfort - Execucao Finalizada [Tecnico Ausente]";
+            }
             _btnMinimizeBg.Enabled = false;
             _btnCancel.Enabled = false;
             _btnUnattended.Enabled = false;
@@ -484,6 +488,7 @@ namespace TecnicoBrasfort.UI
 
             _sessionState.ActivateUnattendedAfterConfirmation();
             Owner = null;
+            ShowInTaskbar = true;
             if (_promoteToPrimary != null)
             {
                 _promoteToPrimary(this);
@@ -491,8 +496,11 @@ namespace TecnicoBrasfort.UI
 
             _btnUnattended.Visible = false;
             _lblUnattendedActive.Visible = true;
-            Text = "Tecnico Brasfort - Execucao em Andamento [Tecnico Ausente]";
+            Text = _sessionState.IsRunning
+                ? "Tecnico Brasfort - Execucao em Andamento [Tecnico Ausente]"
+                : "Tecnico Brasfort - Execucao Finalizada [Tecnico Ausente]";
             AppendLogLine("[MODO TECNICO AUSENTE] Painel principal fechado permanentemente para esta sessao.");
+            Activate();
         }
 
         private void OnMinimizeBackgroundClick(object sender, EventArgs e)
